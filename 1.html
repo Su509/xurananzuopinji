@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐冉冉 | Growth Hacker × Storyteller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#faf9f6',
+                            100: '#f5f5f0',
+                            900: '#0a0a0a',
+                            950: '#050505',
+                        },
+                        accent: {
+                            red: '#d64545',
+                            orange: '#ff6600',
+                            gray: '#5c6b73',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .serif-text {
+            font-family: 'Noto Serif SC', serif;
+        }
+        .glass-morphism {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #d64545 0%, #ff6600 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+        }
+        .writing-card {
+            transition: all 0.4s ease;
+        }
+        .writing-card:hover {
+            transform: translateY(-8px);
+        }
+        .writing-card .content-preview {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .writing-card:hover .content-preview {
+            max-height: 200px;
+        }
+        .dark .writing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dark .writing-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .nav-indicator {
+            transition: all 0.3s ease;
+        }
+        .section-active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-primary-50 text-gray-900 dark:bg-primary-950 dark:text-gray-100 antialiased selection:bg-accent-red selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed left-0 top-0 h-full w-16 md:w-20 bg-white/80 dark:bg-primary-900/80 glass-morphism border-r border-gray-200 dark:border-gray-800 z-50 flex flex-col items-center py-8">
+        <div class="mb-12">
+            <div class="w-10 h-10 rounded-full bg-accent-red text-white flex items-center justify-center font-bold text-lg">徐</div>
+        </div>
+        
+        <div class="flex flex-col space-y-8 flex-1">
+            <a href="#manifesto" class="nav-link group relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-section="manifesto">
+                <span class="text-xs font-medium opacity-60 group-hover:opacity-100">01</span>
+                <span class="absolute left-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">宣言</span>
+            </a>
+            <a href="#profile" class="nav-link group relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-section="profile">
+                <span class="text-xs font-medium opacity-60 group-hover:opacity-100">02</span>
+                <span class="absolute left-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">档案</span>
+            </a>
+            <a href="#operations" class="nav-link group relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-section="operations">
+                <span class="text-xs font-medium opacity-60 group-hover:opacity-100">03</span>
+                <span class="absolute left-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">运营</span>
+            </a>
+            <a href="#projects" class="nav-link group relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-section="projects">
+                <span class="text-xs font-medium opacity-60 group-hover:opacity-100">04</span>
+                <span class="absolute left-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">项目</span>
+            </a>
+            <a href="#writing" class="nav-link group relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-section="writing">
+                <span class="text-xs font-medium opacity-60 group-hover:opacity-100">05</span>
+                <span class="absolute left-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">文字</span>
+            </a>
+        </div>
+
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="切换主题">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="ml-16 md:ml-20">
+        
+        <!-- Hero / Manifesto -->
+        <section id="manifesto" class="min-h-screen flex items-center relative px-6 md:px-16 lg:px-24 py-20">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-20 right-20 w-96 h-96 bg-accent-red/5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-20 left-40 w-72 h-72 bg-accent-orange/5 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-6xl mx-auto w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8 animate-slide-up">
+                        <div class="space-y-4">
+                            <p class="text-sm font-medium tracking-widest text-accent-gray uppercase">Portfolio 2024-2026</p>
+                            <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                                Growth Hacker<br>
+                                <span class="serif-text text-accent-red">×</span> Storyteller
+                            </h1>
+                            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-lg">
+                                在数据与人文的交汇处，构建从0到1的增长叙事。擅长Vibe Coding、用户运营与跨媒介内容创作。
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <span class="px-4 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-full">数据分析驱动</span>
+                            <span class="px-4 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-full">Vibe Coding</span>
+                            <span class="px-4 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-full">用户增长</span>
+                            <span class="px-4 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-full">内容策划</span>
+                        </div>
+
+                        <div class="flex gap-4 pt-4">
+                            <a href="#operations" class="px-8 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:opacity-90 transition-opacity">查看作品</a>
+                            <a href="#contact" class="px-8 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium hover:border-gray-900 dark:hover:border-white transition-colors">联系我</a>
+                        </div>
+                    </div>
+
+                    <!-- Profile Photo - 已替换为用户上传的微信图片 -->
+                    <div class="relative flex justify-center lg:justify-end animate-fade-in">
+                        <div class="relative group cursor-pointer">
+                            <div class="w-80 h-80 rounded-full overflow-hidden border-2 border-gray-200 dark:border-gray-800 grayscale group-hover:grayscale-0 transition-all duration-500">
+                                <img src="profile.jpg" alt="徐冉冉" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-4 -right-4 bg-white dark:bg-gray-900 p-4 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800">
+                                <p class="text-xs text-gray-500 mb-1">贵州大学</p>
+                                <p class="text-sm font-medium">日语 × 汉语言文学</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="profile" class="min-h-screen flex items-center px-6 md:px-16 lg:px-24 py-20 bg-white/50 dark:bg-white/[0.02]">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="md:col-span-1">
+                        <h2 class="text-3xl font-bold mb-6 serif-text">个人档案</h2>
+                        <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
+                            <p>徐冉冉</p>
+                            <p>18256070007</p>
+                            <p>18256070007@163.com</p>
+                            <!-- 已删除个人网站跳转链接 -->
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-2 space-y-8">
+                        <div class="prose dark:prose-invert max-w-none">
+                            <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+                                具备<strong>数据分析驱动</strong>思维与<strong>AI Vibe Coding</strong>能力的复合型人才。在快手负责特效爆款孵化与热点运营，在去哪儿旅行主导小红书矩阵增长，同时深耕文化传承与文学创作，善于用技术工具解决人文领域的传播问题。
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8">
+                            <div class="space-y-2">
+                                <div class="text-3xl font-bold text-accent-red counter" data-target="10000">0</div>
+                                <div class="text-xs text-gray-600 dark:text-gray-400">自媒体粉丝</div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-3xl font-bold text-accent-orange counter" data-target="2000">0</div>
+                                <div class="text-xs text-gray-600 dark:text-gray-400">私域引流</div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-3xl font-bold counter" data-target="18">0</div>
+                                <div class="text-xs text-gray-600 dark:text-gray-400">CVR (%)</div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-3xl font-bold counter" data-target="100">0</div>
+                                <div class="text-xs text-gray-600 dark:text-gray-400">万+ 阅读量</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-gray-200 dark:border-gray-800">
+                            <h3 class="text-sm font-medium mb-4 text-gray-500 uppercase tracking-wider">技术工具</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Excel/VLOOKUP</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">SQL</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Python</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Canva</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">PS/PR</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Vibe Coding</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operations -->
+        <section id="operations" class="min-h-screen px-6 md:px-16 lg:px-24 py-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold mb-16 serif-text">运营实战</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Kuaishou -->
+                    <div class="group hover-lift bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accent-orange/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">快手</h3>
+                                    <p class="text-xs text-gray-500">平台热点活动运营</p>
+                                </div>
+                                <span class="text-xs text-gray-400">2025.09-2026.03</span>
+                            </div>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+                                    <span class="text-gray-600 dark:text-gray-400">爆款素材</span>
+                                    <span class="font-bold text-accent-orange">+12%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+                                    <span class="text-gray-600 dark:text-gray-400">打开理由</span>
+                                    <span class="font-bold">1000w+</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">特效师社群</span>
+                                    <span class="font-bold">167位L5</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                搭建特效爆款孵化闭环，主导特效师建联—社群—定制—投流—复盘全链路，利用Vibe Coding完成市场调研。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Qunar - 已替换图片 -->
+                    <div class="group hover-lift bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accent-red/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">去哪儿旅行</h3>
+                                    <p class="text-xs text-gray-500">用户策略运营</p>
+                                </div>
+                                <span class="text-xs text-gray-400">2025.06-2025.09</span>
+                            </div>
+
+                            <!-- Cover Gallery - 已替换为用户上传的图片 -->
+                            <div class="grid grid-cols-2 gap-2 mb-6">
+                                <div class="aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                                    <img src="chuanxi.jpg" alt="川西环线" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity">
+                                </div>
+                                <div class="aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                                    <img src="wulan.jpg" alt="乌兰布统攻略" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4 mb-4">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+                                    <span class="text-gray-600 dark:text-gray-400">CTR</span>
+                                    <span class="font-bold text-accent-red">15%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">私域引流</span>
+                                    <span class="font-bold">2000+</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                打造"宠物出游"、"阿那亚周边游"等爆款内容，从0到1搭建小红书矩阵，实现单月稳定引流160-180名业务新客。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Self-media -->
+                    <div class="group hover-lift bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">自媒体IP</h3>
+                                    <p class="text-xs text-gray-500">小红书体育科普</p>
+                                </div>
+                                <span class="text-xs text-gray-400">2024.11-至今</span>
+                            </div>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+                                    <span class="text-gray-600 dark:text-gray-400">粉丝增长</span>
+                                    <span class="font-bold text-blue-600">10k+</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+                                    <span class="text-gray-600 dark:text-gray-400">累计阅读</span>
+                                    <span class="font-bold">100万</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">月留存率提升</span>
+                                    <span class="font-bold">10%</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                运用Python和Excel构建数据指标体系，优化内容发布策略，篇均阅读量15000+。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="min-h-screen px-6 md:px-16 lg:px-24 py-20 bg-white/50 dark:bg-white/[0.02]">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold mb-16 serif-text">项目策展</h2>
+                
+                <!-- Nuo Opera Project -->
+                <div class="bg-white dark:bg-white/5 rounded-3xl p-8 md:p-12 border border-gray-200 dark:border-gray-800 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-xs font-medium text-accent-red tracking-wider uppercase mb-2 block">Challenge Cup Project</span>
+                                <h3 class="text-3xl font-bold mb-4">贵州德江傩戏线上平台</h3>
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    挑战杯项目负责人，通过Vibe Coding实现从0到1的平台搭建，整合文化传承与电商转化。
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs font-bold shrink-0">1</div>
+                                    <div>
+                                        <h4 class="font-medium mb-1">AI驱动的文化展示</h4>
+                                        <p class="text-sm text-gray-500">联系当地博物馆，利用文化遗存为平台提供图片与知识，Vibe Coding实现初步展示</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs font-bold shrink-0">2</div>
+                                    <div>
+                                        <h4 class="font-medium mb-1">三级电商模型</h4>
+                                        <p class="text-sm text-gray-500">文化讲解导向+高校流量+社群分销，单场引流2000+，淘宝首月GMV突破2万元</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs font-bold shrink-0">3</div>
+                                    <div>
+                                        <h4 class="font-medium mb-1">私域沉淀</h4>
+                                        <p class="text-sm text-gray-500">微信私域用户池200+人，客户满意度提升至92%</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <a href="https://x6kjzoy5pdytm.ok.kimi.link" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full text-sm font-medium hover:opacity-90 transition-opacity">
+                                    访问 Vibe Coding 演示
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-2xl">
+                                 <img src="nuoxi.jpg" alt="德江傩戏平台" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-6 -right-6 bg-white dark:bg-gray-900 p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800">
+                                <div class="text-2xl font-bold text-accent-red">¥20,000</div>
+                                <div class="text-xs text-gray-500">首月 GMV</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-6 -right-6 bg-white dark:bg-gray-900 p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800">
+                                <div class="text-2xl font-bold text-accent-red">¥20,000</div>
+                                <div class="text-xs text-gray-500">首月 GMV</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis Report -->
+                <div class="bg-gradient-to-r from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-8 text-white relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10">
+                        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+                    </div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">特效产品市场分析报告</h3>
+                            <p class="text-gray-300 text-sm mb-4">基于Vibe Coding的数据洞察与可视化分析</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">数据分析</span>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs">市场调研</span>
+                            </div>
+                        </div>
+                        <a href="https://share.htmlput.com/p/8fxldszx3g?lang=zh" target="_blank" class="px-6 py-3 bg-white text-gray-900 rounded-full text-sm font-medium hover:bg-gray-100 transition-colors whitespace-nowrap">
+                            查看报告 ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Writing Lab -->
+        <section id="writing" class="min-h-screen px-6 md:px-16 lg:px-24 py-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 serif-text">文字实验室</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-16 max-w-2xl">跨媒介叙事实践，从虚构民族志到非虚构心理叙事，探索文字的边界与温度。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Half Face Man -->
+                    <div class="writing-card group bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 cursor-pointer" onclick="toggleWriting(this)">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs text-accent-red font-medium tracking-wider">虚构叙事 · 民族志</span>
+                                <h3 class="text-2xl font-bold mt-2 serif-text">半面人</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">苗族文化</span>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                            "这是几十年前的事儿了，一位苗族少年上山打柴，背回了个满身是伤的人，族规有训：不得与外族人交流..."
+                        </p>
+                        
+                        <div class="content-preview">
+                            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                                <p>竹林深处的竹舍，独居老阿婆讲述着关于阿赤、仰阿莎与进京书生的故事。情蛊与半命蛊，半张阴郁半张清浅的脸，探讨文化冲突与身份认同。</p>
+                                <p class="text-xs text-gray-400 mt-2">—— "那张脸啊，一半阴郁，一半清浅。"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs text-gray-400">阅读时长 8 分钟</span>
+                            <svg class="w-5 h-5 text-gray-400 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Snow of Tibet -->
+                    <div class="writing-card group bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 cursor-pointer" onclick="toggleWriting(this)">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs text-blue-500 font-medium tracking-wider">非虚构 · 心理叙事</span>
+                                <h3 class="text-2xl font-bold mt-2 serif-text">西藏的雪</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">生命哲思</span>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                            "我们的生命就似度过一个大海/我们都相聚在这个狭小的舟中/死时，我们便到了岸，各往各的世界去了。"
+                        </p>
+                        
+                        <div class="content-preview">
+                            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                                <p>关于"她"与"我"的故事，银手镯上刻着"长命百岁"，平安没有长大过，西藏的雪是灵魂的归宿。探讨记忆、自我认同与生死边界。</p>
+                                <p class="text-xs text-gray-400 mt-2">—— "忽然间明白了，我就是她。她是西藏的雪。"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs text-gray-400">阅读时长 12 分钟</span>
+                            <svg class="w-5 h-5 text-gray-400 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Red Chamber -->
+                    <div class="writing-card group bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 cursor-pointer" onclick="toggleWriting(this)">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs text-purple-500 font-medium tracking-wider">文学批评</span>
+                                <h3 class="text-2xl font-bold mt-2 serif-text">红楼梦里梦红楼</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">古典文学</span>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                            "在大雪茫茫一片真干净之前，这里还是极尽荣华富丽的红楼，无数男儿、女儿、痴情种、苦命人都被困在这命运的囚笼里..."
+                        </p>
+                        
+                        <div class="content-preview">
+                            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                                <p>探讨钗黛命运的"正邪两赋"，千红一哭万艳同悲的悲剧底色，以及黛玉"质本洁来还洁去"的精神世界。</p>
+                                <p class="text-xs text-gray-400 mt-2">—— "想要情的偏生无情，想要富的却配情种"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs text-gray-400">阅读时长 10 分钟</span>
+                            <svg class="w-5 h-5 text-gray-400 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Xiaogang Village -->
+                    <div class="writing-card group bg-white dark:bg-white/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 cursor-pointer" onclick="toggleWriting(this)">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs text-green-600 font-medium tracking-wider">剧本创作 · 历史</span>
+                                <h3 class="text-2xl font-bold mt-2 serif-text">小岗村的故事</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">历史叙事</span>
+                        </div>
+                        
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                            "背景：在人民公社的体制下，一切土地等生产资料都归公社所有...小岗村这片土地的收成一直不好..."
+                        </p>
+                        
+                        <div class="content-preview">
+                            <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                                <p>1978年安徽凤阳小岗村，严俊昌、严美昌兄弟与严宏昌队长，在旱灾面前按下红手印，写下生死状，开启家庭联产承包责任制的历史瞬间。</p>
+                                <p class="text-xs text-gray-400 mt-2">—— "我们干部坐牢割头也甘心"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs text-gray-400">阅读时长 15 分钟</span>
+                            <svg class="w-5 h-5 text-gray-400 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <!-- NEW: Creative Cover Design Section -->
+        <section id="creative-covers" class="min-h-screen px-6 md:px-16 lg:px-24 py-20 bg-gradient-to-b from-white to-gray-50 dark:from-primary-950 dark:to-gray-900">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-12">
+                    <span class="text-xs font-medium text-accent-orange tracking-wider uppercase mb-2 block">Qunar Travel · Visual Design</span>
+                    <h2 class="text-3xl font-bold mb-4 serif-text">创意封面设计</h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl">
+                        基于去哪儿旅行运营经历，设计的小红书爆款封面与信息可视化作品。融合地理美学与实用信息，打造高点击率旅行视觉内容。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Cover 1: Chuanxi Loop -->
+                    <div class="cover-card group">
+                        <div class="cover-frame">
+                            <div class="relative rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                                <div class="aspect-square md:aspect-[4/5]">
+                                    <img src="chuanxi.jpg" alt="川西环线地图" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                </div>
+                                <!-- Overlay Tag -->
+                                <div class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-accent-red shadow-lg">
+                                    信息可视化
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-bold">川西环线自驾攻略地图</h3>
+                                <span class="text-xs text-gray-500">4天路线规划</span>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                一图全解川西小环线精华景点，融合地理信息可视化与视觉动线设计。采用手绘地图风格搭配实景元素，清晰标注海拔、里程与必经打卡点，打造沉浸式旅行指南。
+                            </p>
+                            <div class="flex gap-2 pt-2">
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">路线规划</span>
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">数据可视化</span>
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">视觉动线</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cover 2: Wulanbutong -->
+                    <div class="cover-card group">
+                        <div class="cover-frame">
+                            <div class="relative rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                                <div class="aspect-[9/16] md:aspect-[3/4]">
+                                    <img src="wulan.jpg" alt="乌兰布统攻略" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                </div>
+                                <!-- Overlay Tag -->
+                                <div class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-accent-orange shadow-lg">
+                                    旅行手账
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-bold">乌兰布统旅行手账</h3>
+                                <span class="text-xs text-gray-500">时间轴叙事</span>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                竖版时间轴设计强调游玩顺序逻辑，从塞罕坝森林公园到草原星空露营，通过强烈的色彩对比与时间节点标注，解决"第一次来怕走错顺序"的用户痛点，兼具美学与实用性。
+                            </p>
+                            <div class="flex gap-2 pt-2">
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">时间轴设计</span>
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">实用贴士</span>
+                                <span class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-gray-600 dark:text-gray-400">高CTR封面</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Philosophy Quote -->
+                <div class="mt-16 p-8 bg-white dark:bg-white/5 rounded-2xl border border-gray-200 dark:border-gray-800 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-accent-red"></div>
+                    <blockquote class="text-lg text-gray-700 dark:text-gray-300 italic serif-text">
+                        "好的旅行封面不仅要美，更要解决信息焦虑。通过视觉层级设计，让用户一眼获取路线逻辑与关键数据，实现美学价值与功能价值的统一。"
+                    </blockquote>
+                    <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                        <span class="w-8 h-px bg-gray-400"></span>
+                        <span>去哪儿旅行 · 内容设计方法论</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="min-h-[50vh] px-6 md:px-16 lg:px-24 py-20 bg-white/50 dark:bg-white/[0.02] flex items-center">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8 serif-text">开始对话</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-12">无论是工作机会、项目合作还是文学交流，期待与您建立连接。</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="mailto:18256070007@163.com" class="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:opacity-90 transition-opacity">
+                        发送邮件
+                    </a>
+                    <a href="tel:18256070007" class="px-8 py-4 border border-gray-300 dark:border-gray-700 rounded-full font-medium hover:border-gray-900 dark:hover:border-white transition-colors">
+                        拨打电话
+                    </a>
+                </div>
+
+                <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500">
+                    <p>© 2026 徐冉冉. All rights reserved.</p>
+                    <p class="mt-2">Built with Vibe Coding</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        // Check system preference
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const animateCounter = (counter) => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const update = () => {
+                current += step;
+                if (current < target) {
+                    counter.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(update);
+                } else {
+                    counter.textContent = target.toLocaleString() + (target < 100 ? '' : '+');
+                }
+            };
+            update();
+        };
+
+        // Intersection Observer for counters
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => observer.observe(counter));
+
+        // Writing Card Toggle
+        function toggleWriting(card) {
+            const preview = card.querySelector('.content-preview');
+            const isExpanded = preview.style.maxHeight && preview.style.maxHeight !== '0px';
+            
+            // Close all others
+            document.querySelectorAll('.content-preview').forEach(p => {
+                p.style.maxHeight = '0px';
+            });
+            
+            if (!isExpanded) {
+                preview.style.maxHeight = preview.scrollHeight + 'px';
+            }
+        }
+
+        // Navigation Active State
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-gray-200', 'dark:bg-gray-700');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('bg-gray-200', 'dark:bg-gray-700');
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
